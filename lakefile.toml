@@ -1,0 +1,26 @@
+name = "BNT"
+version = "1.0.0"
+defaultTargets = ["BNT"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# TauCeti, pinned to a commit built against the same Mathlib. Used for the Prékopa–Leindler
+# inequality on finite-dimensional spaces (the reduction from ℝⁿ to ℝ²) and for the
+# disintegration of Lebesgue measure along a subspace and its orthogonal complement
+# (also behind the section-volume formula of the cross-section bodies).
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "aa3cfad1274c06cff25f2b58848498b3c3f68d0f"
+
+# Keep Mathlib last so its transitive dependency pins take precedence.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "BNT"

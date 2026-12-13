@@ -1,0 +1,32 @@
+name: Verify BNT release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the sources and documentation
+        run: |
+          python3 scripts/check_sources.py
+          python3 scripts/test_check_docs.py
+          python3 scripts/check_docs.py
+      - name: Build with the pinned Lean toolchain
+        uses: leanprover/lean-action@v1
+        with:
+          use-github-cache: false
+      - name: Check the Shannon statement, module coverage, and axioms
+        run: lake env lean scripts/AxiomAudit.lean
+      - name: Replay each project module
+        run: bash scripts/replay.sh
+      - name: Check the theorem targets with nanoda
+        run: |
+          bash scripts/export_check.sh
+          sha256sum .lake/build/export/targets.ndjson
